@@ -1,4 +1,4 @@
-This is an example NatlasServices config that takes the top 1000 TCP ports, adds in mongod ports, and then scans any remaining ports between 1-1024, since those ports are considered privileged on linux systems so vulnerabilities could be quick-root. By leaving out the likelihood field (the third field in a normal nmap-services document), nmap will scan all the ports in the provided `--servicedb` flag.
+This is an example NatlasServices config that takes the top 1000 TCP ports, adds in mongod ports, and then scans any remaining ports between 1-1024, since those ports are considered privileged on linux systems so vulnerabilities could be quick-root. By leaving out the likelihood field (the third field in a normal nmap-services document), nmap will scan all the ports in the provided `--servicedb` flag. More information on this can be found at [nmap.org](https://nmap.org/book/data-files-replacing-data-files.html)
 
 ```
 http	80/tcp
