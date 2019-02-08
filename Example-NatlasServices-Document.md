@@ -1003,6 +1003,7 @@ roboeda	2920/tcp
 enpp	2968/tcp
 lotusmtap	3007/tcp
 gilatskysurfer	3013/tcp
+memcached	11211/tcp
 mongod	27017/tcp
 mongod 27018/tcp
 mongod 27019/tcp
