@@ -824,7 +824,7 @@ sunwebadmin	8800/tcp
 unknown	9003/tcp
 cisco-aqos	9081/tcp
 unknown	9099/tcp
-wap-wsp	9200/tcp
+wap-wsp-or-elastic	9200/tcp
 git	9418/tcp
 unknown	9575/tcp
 kca-service	9878/tcp
