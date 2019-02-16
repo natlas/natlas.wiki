@@ -15,10 +15,9 @@ Therefore scanning in Natlas has some operational requirements:
 3. Low resource cost on behalf of the scanner (e.g. CPU, memory)
 
 For tools that are either long-running or are critical applications, other features may be desirable, for example:
+
 4. Provide a guarantee that coverage has been achieved
-
 5. Resumable/interruptible scans, or scans that can be migrated
-
 6. Scope that can be updated during runtime to meet pacing needs of the operating group
 
 
