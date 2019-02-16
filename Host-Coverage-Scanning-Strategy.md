@@ -73,7 +73,7 @@ Not every number is a generator for a cyclic group. Take for example the propose
 
 The next number generated (2x2x2x2 mod 7 = 2) is one that we've already visited. The reason for this is that 2 is a generator for a subgroup, and not the whole group. You may notice that the subgroup generated is exactly half as long as the whole group. That's a good observation, and its true that all subgroups have a length that evenly divides the total size of the whole group.
 
-Natlas needs to find a true generator. To do this, it takes the prime number for the group, and subtracts one to get the number of values in (or "order of") the group. As an example, "mod 7" has 6 elements. Then, the scanning engine factors the this number to obtain all possible subgroup lengths. It randomly generates possible generators and tests them to see if they generate any subgroups. If a number is not a generator for any subgroup, it generates the whole group!
+Natlas needs to find a true generator. To do this, it takes the prime number for the group, and subtracts one to get the number of values in (or "order of") the group. As an example, "mod 7" has 6 elements. Then, the scanning engine factors this number to obtain all possible subgroup lengths. It randomly generates possible generators and tests them to see if they generate any subgroups. If a number is not a generator for any subgroup, it generates the whole group!
 
 The number of generators for a given group can be counted using a complex formula (involving the number of relatively prime numbers to other numbers). Needless to say, there are always a "lot" of generators, and this method of generation will quickly find one.
 
