@@ -1,8 +1,6 @@
 # Natlas Scanning Needs
 
-The Natlas Scanner is a system capable of running either for long-term inventory scans with historical records or as a system intended for the use as a search-head during an assessment. Natlas is intended for scanning any range scope - including the entire internet.
-
-Because Natlas is used to provide comprehensive views of network inventory, guaranteeing coverage after a given amount of time is a high priority. It's also useful to Natlas for scans to have a level of determinism - so that scans (including those deployed for large scopes) can be continued if the systems involve crash or are otherwise interrupted.
+The Natlas Scanner is a system capable of running either for long-term inventory scans with historical records or as a system intended for use as a search-head during an assessment. Natlas is intended for scanning any range scope - from a small local network up to the entire internet.
 
 Therefore scanning in Natlas has some operational requirements:
 1. It can not stress network bottlenecks
@@ -20,6 +18,8 @@ For tools that are either long-running or are critical applications, other featu
 4. Provide a guarantee that coverage has been achieved
 5. Resumable/interruptible scans, or scans that can be migrated
 6. Scope that can be updated during runtime to meet pacing needs of the operating group
+
+Because Natlas is used to provide comprehensive views of network inventory, guaranteeing coverage after a given amount of time is a high priority. It's also useful to Natlas for scans to have a level of determinism - so that scans (including those deployed for large scopes) can be continued if the systems involve crash or are otherwise interrupted.
 
 # Strategy
 
