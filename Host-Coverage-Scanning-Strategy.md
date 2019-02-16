@@ -42,10 +42,15 @@ Wikipedia describes Cyclic Groups as "In algebra, a cyclic group or monogenous g
 Let's try out generating the "group of numbers 1-6" using the "single element 3". We will multiply 3 by itself over and over, and take the remainder **mod 7** (to keep the values between 1 and 6).
 
 3 mod 7 = **3**
+
 3*3 mod 7 = **2**
+
 3*3*3 mod 7 = **6**
+
 3*3*3*3 mod 7 = **4**
+
 3*3*3*3*3 mod 7 = **5**
+
 3*3*3*3*3*3 mod 7 = **1**
 
 By using "3" as a generator, we were able to obtain all numbers 1-6 in a random-looking order. It's important that "mod 7" is using a prime number, or else this won't work.
@@ -61,7 +66,9 @@ There are important implementation details.
 Not every number is a generator for a cyclic group. Take for example the proposed generator 2 with the group 1-6 from above:
 
 2 mod 7 = **2**
+
 2*2 mod 7 = **4**
+
 2*2*2 mod 7 = **1**
 
 The next number generated (2*2*2*2 mod 7 = 2) is one that we've already visited. The reason for this is that 2 is a generator for a subgroup, and not the whole group. You may notice that the subgroup generated is exactly half as long as the whole group. That's a good observation, and its true that all subgroups have a length that evenly divides the total size of the whole group.
