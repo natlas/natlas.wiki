@@ -7,7 +7,7 @@ Therefore scanning in Natlas has some operational requirements:
   - This can happen if scans for different targets share networking routes within short durations (e.g. anycast)
   - Stability is critical for getting reliable and trustworthy results
   - Avoids needlessly triggering alarms
-2. It must avoid interrogation by minimal monitoring strategies
+2. It must avoid interrogation by monitoring strategies
   - Being detected by monitoring is typically Not-A-Big-Deal (TM), however nice to avoid
   - It's more important to have the scan targets be difficult to correlate
     - Difficult to infer scope and objectives of the campaign
