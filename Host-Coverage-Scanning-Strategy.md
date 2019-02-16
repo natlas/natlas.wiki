@@ -43,15 +43,15 @@ Let's try out generating the "group of numbers 1-6" using the "single element 3"
 
 3 mod 7 = **3**
 
-3*3 mod 7 = **2**
+3x3 mod 7 = **2**
 
-3*3*3 mod 7 = **6**
+3x3x3 mod 7 = **6**
 
-3*3*3*3 mod 7 = **4**
+3x3x3x3 mod 7 = **4**
 
-3*3*3*3*3 mod 7 = **5**
+3x3x3x3x3 mod 7 = **5**
 
-3*3*3*3*3*3 mod 7 = **1**
+3x3x3x3x3x3 mod 7 = **1**
 
 By using "3" as a generator, we were able to obtain all numbers 1-6 in a random-looking order. It's important that "mod 7" is using a prime number, or else this won't work.
 
@@ -67,11 +67,11 @@ Not every number is a generator for a cyclic group. Take for example the propose
 
 2 mod 7 = **2**
 
-2*2 mod 7 = **4**
+2x2 mod 7 = **4**
 
-2*2*2 mod 7 = **1**
+2x2x2 mod 7 = **1**
 
-The next number generated (2*2*2*2 mod 7 = 2) is one that we've already visited. The reason for this is that 2 is a generator for a subgroup, and not the whole group. You may notice that the subgroup generated is exactly half as long as the whole group. That's a good observation, and its true that all subgroups have a length that evenly divides the total size of the whole group.
+The next number generated (2x2x2x2 mod 7 = 2) is one that we've already visited. The reason for this is that 2 is a generator for a subgroup, and not the whole group. You may notice that the subgroup generated is exactly half as long as the whole group. That's a good observation, and its true that all subgroups have a length that evenly divides the total size of the whole group.
 
 Natlas needs to find a true generator. To do this, it takes the prime number for the group, and subtracts one to get the number of values in (or "order of") the group. As an example, "mod 7" has 6 elements. Then, the scanning engine factors the this number to obtain all possible subgroup lengths. It randomly generates possible generators and tests them to see if they generate any subgroups. If a number is not a generator for any subgroup, it generates the whole group!
 
@@ -83,7 +83,7 @@ Our scanning engine chooses a random generator every restart, and picks a random
 
 The scanning engine uses an algorithm capable of quickly calculating exponents, and keeps the numbers small by keeping all intermediate values modulo the group order.
 
-Essentially, 3*3*3*3*3 mod 7 doesn't need to be explicitly calculated from scratch if 3*3*3*3 mod 7 already has. Just multiply the second number by the 3 to obtain the first.
+Essentially, 3x3x3x3x3 mod 7 doesn't need to be explicitly calculated from scratch if 3x3x3x3 mod 7 already has. Just multiply the second number by the 3 to obtain the first.
 
 Calculating arbitrarily large exponents of arbitrary generators can be done by repeatedly squaring an intermediate value, and multiplying that value into a final calculation if it contributes.
 
