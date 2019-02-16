@@ -94,7 +94,7 @@ https://en.wikipedia.org/wiki/Exponentiation_by_squaring
 
 ### Indexing IP Addresses
 
-When all of the elements of the group can be generated, we need to be able to translate them back into IP addresses. To do this, we put IP network blocks into a random access array in canonical address order (e.g. 1.1.1.1 < 192.168.0.1). One time at the start of any scan configuration, the scanning engine walks to the address blocks and counts the total number of IP addresses accumulated up until each networking block.
+When all of the elements of the group can be generated, we need to be able to translate them back into IP addresses. To do this, we put IP network blocks into a random access array in canonical address order (e.g. 1.1.1.1 < 192.168.0.1). One time at the start of any scan configuration, the scanning engine walks the address blocks and counts the total number of IP addresses accumulated up until each networking block.
 
 With an index, binary search can then be used to determine which network address range is associated, and within that range, which IP address is mapped. It's important to note that changing the scope of a scan causes all of the addresses to be reindexed.
 
