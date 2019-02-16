@@ -16,8 +16,11 @@ Therefore scanning in Natlas has some operational requirements:
 
 For tools that are either long-running or are critical applications, other features may be desirable, for example:
 4. Provide a guarantee that coverage has been achieved
+
 5. Resumable/interruptible scans, or scans that can be migrated
+
 6. Scope that can be updated during runtime to meet pacing needs of the operating group
+
 
 Because Natlas is used to provide comprehensive views of network inventory, guaranteeing coverage after a given amount of time is a high priority. It's also useful to Natlas for scans to have a level of determinism - so that scans (including those deployed for large scopes) can be continued if the systems involve crash or are otherwise interrupted.
 
