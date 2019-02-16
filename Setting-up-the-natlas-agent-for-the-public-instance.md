@@ -1,12 +1,10 @@
-1. `git clone git@github.com:natlas/natlas.git`
-2. `cd natlas/natlas-agent`
-3. `./setup-agent.sh`
-4. Modify `config.py` and set `self.server = 'https://natlas.io'`
-5. Adjust `self.max_threads` to a number of concurrent scans your box can handle
-6. Run the agent by running `python3 natlas-agent.py`
+The natlas public instance is used as a test bed for the master branch, so you'll have to clone the latest version from github.
 
-**OPTIONAL**:
-
-7. Setup a systemd unit for the agent by tweaking the example systemd unit https://github.com/natlas/natlas/tree/master/natlas-agent#example-systemd-unit
-8. Put the `natlas-agent.service` file in `/etc/systemd/system/natlas-agent.service`
-9. `systemctl start natlas-agent`
+1. Clone the repository: `git clone git@github.com:natlas/natlas.git`
+2. CD into the agent directory: `cd natlas/natlas-agent`
+3. Run the setup script: `sudo ./setup-agent.sh`
+4. Set the server address: `echo 'NATLAS_SERVER_ADDRESS="https://natlas.io" >> .env`
+5. Decide how many threads to use: `echo 'NATLAS_MAX_THREADS=X' >> .env` Play with the value for X to find the best number of threads for your agent.
+6. Copy the provided systemd file: `sudo cp deployment/natlas-agent.service /etc/systemd/system/natlas-agent.service`
+7. Reload the systemd daemon: `sudo systemctl daemon-reload
+8. Start the agent: `sudo systemctl start natlas-agent`
