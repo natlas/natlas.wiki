@@ -35,7 +35,7 @@ Natlas uses a mathematical structure called a cyclic group to provide well distr
 
 ## Mathematical Background
 
-There's a large amount of background and terminology that this article will no go into (sorry number theorists!) out of respect for time.
+There's a large amount of background and terminology that this article will not go into (sorry number theorists!) out of respect for time.
 
 > For number theorists - in short: Natlas uses a multiplicative cyclic group of prime order, and computes the factorization of the order of the group to obtain possible subgroup orders. Natlas uses these subgroup orders for generator testing, and finds random generators. Natlas uses these generators to determine the order of the scan. Mapping between group elements and IP addresses is performed by creating an index over IP addresses using canonical IP ordering.
 
