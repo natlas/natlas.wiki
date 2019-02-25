@@ -36,3 +36,13 @@ curl -XPUT localhost:9200/nmap_v3 -H 'Content-Type: application/json' -d'
         "scan_id":{"type":"keyword"}, 
         "is_up": {"type": "boolean"}}}}}
 '
+
+## Add an explicit mapping for a field to existing indexes
+curl -X PUT "localhost:9200/nmap,nmap_history/_mapping/_doc" -H 'Content-Type: application/json' -d'
+{
+     "properties": {
+         "port_count": {
+             "type": "integer"
+         }
+     }
+}'
