@@ -43,6 +43,7 @@ curl -XPUT localhost:9200/nmap_v3 -H 'Content-Type: application/json' -d'
 ```
 
 ### Add an explicit mapping for a field to existing indexes
+```
 curl -X PUT "localhost:9200/nmap,nmap_history/_mapping/_doc" -H 'Content-Type: application/json' -d'
 {
      "properties": {
@@ -51,3 +52,4 @@ curl -X PUT "localhost:9200/nmap,nmap_history/_mapping/_doc" -H 'Content-Type: a
          }
      }
 }'
+```
