@@ -53,3 +53,12 @@ curl -X PUT "localhost:9200/nmap,nmap_history/_mapping/_doc" -H 'Content-Type: a
      }
 }'
 ```
+
+### Increase the number of fields allowed in an index
+This may be useful if you have a known number of fields to expect in your structured data. However, if you're continually running into this problem, then you need to think of a better way to structure your data so that you're not creating tons of new fields.
+```
+curl -X PUT "http://localhost:9200/nmap,nmap_history/_settings" -H 'Content-Type: application/json' -d'
+{
+    "index.mapping.total_fields.limit": 2000
+}'
+```
