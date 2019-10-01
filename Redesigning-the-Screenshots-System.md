@@ -24,11 +24,11 @@
 	}
 ```
 ### Pros
-- Image files are cacheable
-- Image files can be served directly from nginx
-- Image files are smaller than their base64 encoded counterparts
-- We can make a thumbnail to reduce the overhead even further by only loading full-size images when they are requested (clicked on)
-- Separates image data from metadata
+- Image files are cacheable (Browsers won't request the same images many times during one browsing session)
+- Image files can be served directly from nginx (Reduced load on flask)
+- Image files are smaller than their base64 encoded counterparts (b64 is 33% larger)
+- We can make a thumbnail to reduce the overhead even further by only loading full-size images when thumbnails are clicked on. (Full size images are 1400x900, thumbnail would be approximately 250x160, or roughly 3% of the size)
+- Separates image data from metadata (makes it easier to search metadata)
 	
 ### Cons
 - Rewrite entire screenshot handling in both agent and server
