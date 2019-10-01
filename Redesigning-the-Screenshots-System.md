@@ -13,7 +13,7 @@
 
 ## Possible Solution
 - screenshots: [Screenshot, Screenshot, Screenshot]
-
+- All screenshot paths are relative to a base directory defined in the `natlas-server/config.py`
 ```
 	Screenshot: {
 		"path": "/path/on/filesystem/to/image.png",
