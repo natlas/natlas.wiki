@@ -1,5 +1,16 @@
 These are just notes on how to do various elasticsearch operations that are useful for upgrading indexes and maintaining old data.
 
+### If You've Run Out Of Disk Space
+
+If you've run out of disk space and are getting errors like `FORBIDDEN/12/index read-only / allow delete (api)]` then you'll need to free up some disk space or otherwise migrate your elastic data directory to a bigger volume, and then reset the `read_only_allow_delete` setting.
+
+```
+PUT /_settings
+{
+  "index.blocks.read_only_allow_delete": null
+}
+```
+
 ### Reindex from one index to another
 ```
 curl -XPOST localhost:9200/_reindex?wait_for_completion=true -H 'Content-Type: application/json' -d '
