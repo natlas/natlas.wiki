@@ -1,1 +1,0 @@
-This page is redundant now because we provide a default file in the code at [natlas/natlas-server/defaults/natlas-services](https://github.com/natlas/natlas/blob/master/natlas-server/defaults/natlas-services)
