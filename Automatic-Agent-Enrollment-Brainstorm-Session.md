@@ -1,5 +1,5 @@
 ## Problem Statement
-Currently, agents can't be authenticated...
+Currently, agents can't be easily authenticated. To authenticate an agent, a user has to login to their profile page and add a new agent. They are given the option to give it a friendly name, and then a random id and secret are generated for them. They then have to take this id and secret over to the agent and put it in the environment variables. They can currently reuse this id and secret across all of their agents if they would like, however then tracking individual agents for metrics purposes becomes more difficult. So they could repeat the process over and over again for each agent, but whether they are deploying 5 agents or they are deploying 50 agents, this process does not scale very well.
 
 ## Prior Art
 
@@ -14,9 +14,18 @@ This scheme enables agent authentication to be more easily deployed because all 
 
 If agent authentication is not enabled and agents are deployed without an AET, the startup process will still assign the agent a unique identifier and secret, which it will save and use for future requests. The only difference is that on the server side, these agents are "unclaimed" which means that they don't belong to any user. If agent authentication is later turned on, these agents will be authenticated and continue to work. A user may claim an agent by providing their AET to the agent and restarting. On the next boot, it will see that an AET is present and will send the server an authenticated request (using it's existing ID and Secret) to say "By the way, I have this AET now, please update your database accordingly." This allows agents to be claimed by a user without them becoming a "new" agent.
 
+Pros:
+* Deployment agnostic. Can run on kubernetes, docker swarm, just straight terraform deployments, manual deployments, etc.
+
+Cons:
+* Writing/maintaining our own security code.
+
 ## Option 2 - Cloud-native Kubernetes Pod authentication
 Kubernetes provides each Pod (a container) with a unique identity token that authenticates itself to the Kubernetes API controller. These tokens can be used as an identity token for other services. Kubernetes can then be used to attest to that pod's identity
 
 Pros:
 * Cloud native, does not require any custom identity management systems
 * Scaling up is entirely transparent and can be handled by a k8s cluster
+
+Cons:
+* Restricts deployment, or at least agent authentication, to k8s
