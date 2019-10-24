@@ -1,7 +1,6 @@
 The natlas public instance is used as a test bed for the latest commits, so you'll have to clone the latest version from github.
 
 1. Clone the repository: `git clone git@github.com:natlas/natlas.git`
-1. `git checkout v0.6.x`
 1. CD into the agent directory: `cd natlas/natlas-agent`
 1. Run the setup script: `sudo ./setup-agent.sh`
 1. Set the server address: `echo 'NATLAS_SERVER_ADDRESS="https://natlas.io" >> .env`
