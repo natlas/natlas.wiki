@@ -1,8 +1,6 @@
 ## Problem Statement
 Currently, agents can't be easily authenticated. To authenticate an agent, a user has to login to their profile page and add a new agent. They are given the option to give it a friendly name, and then a random id and secret are generated for them. They then have to take this id and secret over to the agent and put it in the environment variables. They can currently reuse this id and secret across all of their agents if they would like, however then tracking individual agents for metrics purposes becomes more difficult. So they could repeat the process over and over again for each agent, but whether they are deploying 5 agents or they are deploying 50 agents, this process does not scale very well.
 
-## Prior Art
-
 ## Option 1 - Agent enrollment tokens
 User is given an "Agent Enrollment Token" (AET). This token is unique to that user. When deploying agents, the user can provide the AET to the agent as part of the config (likely via an environment variable). This AET can be given to every agent. Then, when the agent starts up for the first time and points to the server, it says "Hey here's my AET! Can I have an identity please?" and the server does a lookup of the AET. If it matches a known AET, the server will generate a unique identifier for the agent, as well as a unique agent secret, which will be passed back in the response. This AET is _only_ used for agent registration and does not authorize the agent to any other API endpoints, be it user-facing APIs or agent-facing APIs.
 
