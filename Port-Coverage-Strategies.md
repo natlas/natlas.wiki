@@ -1,0 +1,13 @@
+Currently, we have only one port coverage strategy - Define ports to be given to the natlas-agent via the natlas-services file. This feeds directly to nmap and we scan all the ports in the natlas-services file. This has the advantage of being simple while also allowing per-deployment customization of what ports to scan. But it has the disadvantage of not scaling up very well; you could add another 5000 ports but nmap is not a very fast scanner by default. So basically you don't identify anything _new_ with this approach, only the things that you think you might find ahead of time.
+
+# Proposals
+Ideally we'd like to have all of these capabilities to allow for flexibility in configuration, as each has it's own drawbacks and advantages.
+
+## The Multi Armed Bandit
+This is a proposal by Ross to create a multi-armed bandit approach to scanning. I could try to fill this out but frankly it's a little too complicated for me to understand. The gist of it is that it scans the ports it most expects to find open, but also gives every agent some different ports to check for, and if it finds those different ports then the weighting of those ports grows so that they are more frequently scanned for. Effectively, over time, this would result in scanning the most common ports in _that specific_ scope, without needing to scan all 65k ports on all hosts all the time.
+
+## Pre-flight Masscan
+This is a simple proposal for an agent to run masscan for all ports against each host before passing the open ports to nmap for deeper scanning. At a rate limit of 10000pps, this would add approximately 65 seconds per agent job. It would take some time out of the nmap scanning phase, because nmap would receive a list of ports that should be open, so it shouldn't be spending much time scanning ports that aren't open. It would also have the benefit of not relying on nmap's host discovery, which can often be tricked into reporting a host as down. The option currently exists to tell nmap to skip it's host discovery phase (`-Pn`), but this is also slow because it means it checks every port no matter what. It is quite common across recon enthusiasts to use masscan prior to nmap, though the typical model for masscan is a port-oriented strategy which scans large ranges of network space for a limited number of ports, rather than what we're doing here.
+
+## Maintaining the basic natlas-services
+This is just a proposal to maintain the current capability as an option for those who don't want to make use of masscan or Ross's multi-armed bandit approach. This is also easy to migrate to if a user is already doing regular nmap scans against specific ports, as they can just upload their nmap servicedb file and natlas will tell agents to use it.
