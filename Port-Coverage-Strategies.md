@@ -12,14 +12,14 @@ The resulting experience would be that the Natlas administrator would set a cert
 
 The algorithms that solve this problem always allocate a few resources for "exporation", which means that even after a large number of scanning epochs has passed, new scans will balance the risk of scanning ports not likely to result in discoveries against the need to determine probe unlikely ports to learn whether historically collected statistics are still accurate.
 
-*Pros:*
+**Pros:**
 * Results in an efficient use of scans
 * Works in scenarios where few common ports are active, and they may not be known in advance
 * Can be tuned to be more aggressive or conservative and to learn faster or slower
 * Can start out identical to default port lists (e.g. nmap)
 * Can be combined with other approaches so that there are a "must have" port scan, and remaining ports are "learned"
 
-*Cons:*
+**Cons:**
 * Can not guarantee that specific hosts/port combinations will be scanned
 * Host history will not be garunteed to be an apples-to-apples comparison
 * This introduces state into the server portion of Natlas
