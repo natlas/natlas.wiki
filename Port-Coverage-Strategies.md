@@ -4,7 +4,27 @@ Currently, we have only one port coverage strategy - Define ports to be given to
 Ideally we'd like to have all of these capabilities to allow for flexibility in configuration, as each has it's own drawbacks and advantages.
 
 ## The Multi Armed Bandit
-This is a proposal by Ross to create a multi-armed bandit approach to scanning. I could try to fill this out but frankly it's a little too complicated for me to understand. The gist of it is that it scans the ports it most expects to find open, but also gives every agent some different ports to check for, and if it finds those different ports then the weighting of those ports grows so that they are more frequently scanned for. Effectively, over time, this would result in scanning the most common ports in _that specific_ scope, without needing to scan all 65k ports on all hosts all the time.
+It would be possible to design scanning behavior that uses scarce scanning resources in an optimized way, given a given scanning scope. Since every scan costs CPU and networking resources as well as latency, but any scan on any port has some statistical chance at reward, Natlas could model the scanning problem as an instance of the well studied [Multi-Armed Bandit problem](https://en.wikipedia.org/wiki/Multi-armed_bandit).
+
+Effectively, when it is time to scan a particular host - or set of hosts - the Natlas server would utilize information it has previously collected to fine tune its scanning ranges. In a "vanilla" multi-armed bandit model, the decision of the server to scan hosts on specific ports would only include information about which ports have been seen before as statistical aggregates. However, if a variations of the problem is used - such as "contextual bandits" - it would be possible to combine scope tags, ASNs, and other information in with previous port discoveries to hone the scan.
+
+The resulting experience would be that the Natlas administrator would set a certain number of ports each agent would be set to scan, but not specify which ports these should be, or would provide "seed ports" that are initial exposure guesses. Natlas would then, over the course of several scanning Epochs, use the scan results it has collected to refine what ports it is asking the agents to scan. Effectively, over time, this would result in scanning the most common ports in _that specific_ scope, without needing to scan all 65k ports on all hosts all the time.
+
+The algorithms that solve this problem always allocate a few resources for "exporation", which means that even after a large number of scanning epochs has passed, new scans will balance the risk of scanning ports not likely to result in discoveries against the need to determine probe unlikely ports to learn whether historically collected statistics are still accurate.
+
+*Pros:*
+* Results in an efficient use of scans
+* Works in scenarios where few common ports are active, and they may not be known in advance
+* Can be tuned to be more aggressive or conservative and to learn faster or slower
+* Can start out identical to default port lists (e.g. nmap)
+* Can be combined with other approaches so that there are a "must have" port scan, and remaining ports are "learned"
+
+*Cons:*
+* Can not guarantee that specific hosts/port combinations will be scanned
+* Host history will not be garunteed to be an apples-to-apples comparison
+* This introduces state into the server portion of Natlas
+* The architecture would need to be redesigned to support dynamic per-scan port and service targets
+
 
 ## Pre-flight Masscan
 This is a simple proposal for an agent to run masscan for all ports against each host before passing the open ports to nmap for deeper scanning. At a rate limit of 10000pps, this would add approximately 65 seconds per agent job. It would take some time out of the nmap scanning phase, because nmap would receive a list of ports that should be open, so it shouldn't be spending much time scanning ports that aren't open. It would also have the benefit of not relying on nmap's host discovery, which can often be tricked into reporting a host as down. The option currently exists to tell nmap to skip it's host discovery phase (`-Pn`), but this is also slow because it means it checks every port no matter what. It is quite common across recon enthusiasts to use masscan prior to nmap, though the typical model for masscan is a port-oriented strategy which scans large ranges of network space for a limited number of ports, rather than what we're doing here.
