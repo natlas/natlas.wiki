@@ -1,3 +1,7 @@
+## Why
+
+Passing search terms directly to elastic query strings is bad. I feel bad. I get like 100000 sentry logs for internal server error related to bad search queries. Also search terms are super long and bad.
+
 ## Domain Model
 ### STRING CONTAINS (case insensitive)
 * nmap_data
