@@ -2,6 +2,12 @@
 
 Passing search terms directly to elastic query strings is bad. I feel bad. I get like 100000 sentry logs for internal server error related to bad search queries. Also search terms are super long and bad.
 
+Two DSLs
+
+Simple DSL - Abstract, easy to use, kinda ambiguous
+
+Advanced DSL - Powerful, verbose, unambiguous
+
 ## Domain Model
 ### STRING CONTAINS (case insensitive)
 * nmap_data
@@ -35,6 +41,8 @@ Passing search terms directly to elastic query strings is bad. I feel bad. I get
 screenshot
 port:443
 port:[443,service=='ssh',script.html_title,script.http_server~='nginx]
+ip:10.0.0.0/8 hostname:*.yahoo.com
+port:443 asn:AS31337
 port:[80,443] // Weird
 ssl.cert.issuer:"Google Trust"
 port.count:>50
