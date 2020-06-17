@@ -37,13 +37,21 @@ Advanced DSL - Powerful, verbose, unambiguous
 
 
 ## Query DSL
+
+### Simple DSL
+
 ```
 screenshot
 port:443
-port:[443,service=='ssh',script.html_title,script.http_server~='nginx]
 ip:10.0.0.0/8 hostname:*.yahoo.com
 port:443 asn:AS31337
 port:[80,443] // Weird
 ssl.cert.issuer:"Google Trust"
 port.count:>50
+```
+
+### Advanced DSL
+
+```
+port:[443,service=='ssh',script.html_title,script.http_server~='nginx]
 ```
